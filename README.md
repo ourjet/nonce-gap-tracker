@@ -8,7 +8,7 @@ Every line looks like `{"address":"0xabc","nonce":7}`. Blank lines and lines sta
 cargo run -- txs.jsonl --address 0xabc
 ```
 
-Exit codes: `0` contiguous, `1` gaps found, `2` bad arguments or unreadable log.
+Output lists each gap and the total number of missing nonces. Exit codes: `0` contiguous, `1` gaps found, `2` bad arguments or unreadable log.
 
 ```sh
 cargo test
