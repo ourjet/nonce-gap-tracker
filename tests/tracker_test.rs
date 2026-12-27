@@ -95,6 +95,32 @@ fn records_duplicate_nonces_once() {
 }
 
 #[test]
+fn repeated_nonce_does_not_open_gap() {
+    let records = vec![
+        parse_record(&line("0xabc", 1)).unwrap(),
+        parse_record(&line("0xabc", 1)).unwrap(),
+        parse_record(&line("0xabc", 2)).unwrap(),
+    ];
+    let result = report(&records, "0xabc").unwrap();
+    assert_eq!(result.duplicates.len(), 1);
+    assert_eq!(result.gaps.len(), 0);
+    assert_eq!(result.gap_total(), 0);
+}
+
+#[test]
+fn duplicate_of_last_nonce_is_listed() {
+    let records = vec![
+        parse_record(&line("0xabc", 3)).unwrap(),
+        parse_record(&line("0xabc", 4)).unwrap(),
+        parse_record(&line("0xabc", 4)).unwrap(),
+    ];
+    let result = report(&records, "0xabc").unwrap();
+    assert_eq!(result.accepted, 3);
+    assert_eq!(result.duplicates, vec![4]);
+    assert!(result.is_clean());
+}
+
+#[test]
 fn ignores_other_addresses() {
     let records = vec![
         parse_record(&line("0xabc", 1)).unwrap(),
